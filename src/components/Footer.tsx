@@ -1,84 +1,98 @@
-import Image from "next/image";
-import Link from "next/link";
+'use client';
+
+import { Box, Container, Typography, Stack } from '@mui/material';
+import Link from 'next/link';
+import { InstagramIcon as Instagram } from '@/components/icons/InstagramIcon';
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer__top">
-        <div className="container">
-          <div className="footer__grid">
-            {/* Brand Column */}
-            <div>
-              <div className="footer__logos">
-                <div className="footer__logo">
-                  <Image src="/logo-bagitall.jpg" alt="Bag It All" width={60} height={60} style={{ objectFit: "cover", width: "100%", height: "100%" }} />
-                </div>
-                <div className="footer__logo">
-                  <Image src="/logo-rekalture.jpg" alt="REकलture" width={60} height={60} style={{ objectFit: "cover", width: "100%", height: "100%" }} />
-                </div>
-              </div>
-              <p className="footer__tagline">&ldquo;Wear today&apos;s waste as tomorrow&apos;s art.&rdquo;</p>
-              <p className="footer__desc">
-                Bag It All is a scarcity-driven platform for conscious fashion.
-                Our in-house label REकलture transforms forgotten fabric into 1-of-1 wearable art.
-              </p>
-              <div className="footer__socials">
-                <a href="https://www.instagram.com/rekalture" target="_blank" rel="noopener noreferrer" className="footer__social-btn" aria-label="Follow REकलture on Instagram">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                  </svg>
-                  @REकलture
-                </a>
-                <a href="https://www.instagram.com/bag_it_all._" target="_blank" rel="noopener noreferrer" className="footer__social-btn" aria-label="Follow Bag It All on Instagram">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                  </svg>
-                  @bag_it_all._
-                </a>
-              </div>
-            </div>
+    <Box component="footer" sx={{ backgroundColor: '#0f1419', color: '#ffffff', pt: { xs: 10, md: 14 }, pb: 6 }}>
+      <Container maxWidth="lg">
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr 1fr 2fr' }, gap: { xs: 6, md: 4 } }}>
+          {/* Brand */}
+          <Box>
+            <Typography variant="h5" sx={{ mb: 2, fontFamily: '"Playfair Display", serif', fontWeight: 700 }}>
+              Bag It All
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)', maxWidth: 280, mb: 3, lineHeight: 1.8 }}>
+              Curating rare finds and crafting wearable art from discarded fabrics. No restocks. No duplicates.
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 2 }}>
+              <Box component="a" href="https://www.instagram.com/bag_it_all._/" target="_blank" rel="noopener noreferrer"
+                sx={{ width: 40, height: 40, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.3s', '&:hover': { borderColor: '#c9a55c', backgroundColor: 'rgba(201,165,92,0.1)' } }}>
+                <Instagram size={18} color="rgba(255,255,255,0.7)" />
+              </Box>
+            </Box>
+          </Box>
 
-            {/* Explore */}
-            <div>
-              <p className="footer__col-title">Explore</p>
-              <div className="footer__col">
-                <Link href="/thrift" className="footer__col-link">Thrift Collection</Link>
-                <Link href="/rekalture" className="footer__col-link">REकलture Collection</Link>
-                <Link href="/gallery" className="footer__col-link">Gallery</Link>
-                <Link href="/about" className="footer__col-link">About Us</Link>
-              </div>
-            </div>
+          {/* Explore */}
+          <Box>
+            <Typography variant="overline" sx={{ display: 'block', mb: 3, color: '#c9a55c', letterSpacing: '0.15em', fontSize: '11px' }}>
+              Explore
+            </Typography>
+            <Stack spacing={2}>
+              {[
+                { label: 'Thrift Collection', path: '/thrift' },
+                { label: 'REकलture', path: '/rekalture' },
+                { label: 'Gallery', path: '/gallery' },
+              ].map(l => (
+                <Box key={l.label} component={Link} href={l.path}
+                  sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', '&:hover': { color: '#c9a55c' }, transition: 'color 0.3s' }}>
+                  {l.label}
+                </Box>
+              ))}
+            </Stack>
+          </Box>
 
-            {/* Information */}
-            <div>
-              <p className="footer__col-title">Information</p>
-              <div className="footer__col">
-                <Link href="/our-story" className="footer__col-link">Our Story</Link>
-                <Link href="/contact" className="footer__col-link">Contact Us</Link>
-                <Link href="/cart" className="footer__col-link">Your Cart</Link>
-              </div>
-            </div>
+          {/* Company */}
+          <Box>
+            <Typography variant="overline" sx={{ display: 'block', mb: 3, color: '#c9a55c', letterSpacing: '0.15em', fontSize: '11px' }}>
+              Company
+            </Typography>
+            <Stack spacing={2}>
+              {[
+                { label: 'About Us', path: '/about' },
+                { label: 'Our Story', path: '/our-story' },
+                { label: 'Contact', path: '/contact' },
+              ].map(l => (
+                <Box key={l.label} component={Link} href={l.path}
+                  sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', '&:hover': { color: '#c9a55c' }, transition: 'color 0.3s' }}>
+                  {l.label}
+                </Box>
+              ))}
+            </Stack>
+          </Box>
 
-            {/* Philosophy */}
-            <div>
-              <p className="footer__col-title">Our Philosophy</p>
-              <p className="footer__philosophy">
-                &ldquo;कल&rdquo; means tomorrow in Hindi. REकलture is fashion for tomorrow — built from the discarded fabric of today.
-              </p>
-              <p className="footer__tag">1-of-1 Only</p>
-              <p className="footer__tag">No Restocks</p>
-              <p className="footer__tag">Always Sustainable</p>
-            </div>
-          </div>
-        </div>
-      </div>
+          {/* Newsletter */}
+          <Box>
+            <Typography variant="overline" sx={{ display: 'block', mb: 3, color: '#c9a55c', letterSpacing: '0.15em', fontSize: '11px' }}>
+              Stay Updated
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.4)', mb: 3, lineHeight: 1.7 }}>
+              Follow us on Instagram for drop announcements and behind-the-scenes.
+            </Typography>
+            <Box component="a" href="https://www.instagram.com/bag_it_all._/" target="_blank" rel="noopener noreferrer"
+              sx={{
+                display: 'inline-flex', alignItems: 'center', gap: 1, px: 3, py: 1.5,
+                backgroundColor: 'rgba(201,165,92,0.15)', border: '1px solid rgba(201,165,92,0.3)',
+                borderRadius: '8px', color: '#dfc48a', fontSize: '0.85rem', fontWeight: 600,
+                transition: 'all 0.3s', textDecoration: 'none',
+                '&:hover': { backgroundColor: 'rgba(201,165,92,0.25)' },
+              }}>
+              <Instagram size={16} /> Follow @bag_it_all._
+            </Box>
+          </Box>
+        </Box>
 
-      <div className="footer__bottom">
-        <div className="container">
-          <p>&copy; {new Date().getFullYear()} Bag It All &amp; REकलture. All rights reserved.</p>
-          <p>Made with intention. For a better tomorrow.</p>
-        </div>
-      </div>
-    </footer>
+        <Box sx={{ mt: 10, pt: 4, borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
+          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem' }}>
+            © {new Date().getFullYear()} Bag It All. All Rights Reserved.
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.75rem', fontStyle: 'italic' }}>
+            Made for you. Once.
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
   );
 }

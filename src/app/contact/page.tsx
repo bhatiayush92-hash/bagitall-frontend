@@ -1,152 +1,98 @@
-"use client";
-import { useState } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Link from "next/link";
-import Image from "next/image";
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { Mail, MapPin } from 'lucide-react';
+import { InstagramIcon as Instagram } from '@/components/icons/InstagramIcon';
+
+export const metadata = {
+  title: 'Contact Us | Bag It All',
+  description: 'Reach out for collaborations, custom orders, or just to say hello.',
+};
 
 export default function ContactPage() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-    // Simulate network request
-    setTimeout(() => {
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-    }, 1200);
-  };
-
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: "72px", minHeight: "100vh", background: "var(--off-white)" }}>
-        
+      <main style={{ paddingTop: '72px', minHeight: '100vh', background: '#faf9f7' }}>
+        <header className="gallery-header">
+          <div className="container gallery-header__content">
+            <span className="gallery-header__eyebrow">Let&apos;s Talk</span>
+            <h1 className="gallery-header__title" style={{ maxWidth: 700, margin: '0 auto 20px' }}>
+              Get In Touch
+            </h1>
+            <p className="gallery-header__subtitle" style={{ maxWidth: 600, margin: '0 auto' }}>
+              Got a question about a piece? Want to collaborate or place a custom order? We&apos;d love to hear from you.
+            </p>
+          </div>
+        </header>
+
         <section className="section">
-          <div className="container" style={{ maxWidth: "1000px" }}>
-            
-            <div style={{ textAlign: "center", marginBottom: "64px" }}>
-              <span className="section-tag">Get in Touch</span>
-              <h1 className="section-title">Drop Us a Line.</h1>
-              <p className="section-subtitle" style={{ margin: "0 auto" }}>
-                Have a question about a piece? Want to collaborate? Or just want to talk sustainable fashion? We're all ears.
-              </p>
-            </div>
+          <div className="container" style={{ maxWidth: '900px' }}>
+            <div className="grid-2">
+              {/* Contact Info */}
+              <div>
+                <span className="section-tag">Reach Us</span>
+                <h2 className="section-title" style={{ fontSize: '2rem' }}>We believe in<br /><em className="font-editorial">real conversations.</em></h2>
+                <p style={{ color: '#6b7280', lineHeight: 1.8, marginBottom: '32px' }}>
+                  We don&apos;t have a call center or a chatbot. Just real people who care about sustainable fashion. DM us on Instagram for the fastest response.
+                </p>
 
-            <div className="grid-2" style={{ gap: "48px", alignItems: "start" }}>
-              
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  {[
+                    { icon: Instagram, label: '@bag_it_all._', link: 'https://www.instagram.com/bag_it_all._/' },
+                    { icon: Mail, label: 'bagitall.store@gmail.com', link: 'mailto:bagitall.store@gmail.com' },
+                    { icon: MapPin, label: 'India 🇮🇳', link: null },
+                  ].map(({ icon: Icon, label, link }, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                      <div style={{
+                        width: '48px', height: '48px', borderRadius: '12px',
+                        background: '#f3f1ed', display: 'flex', alignItems: 'center',
+                        justifyContent: 'center', flexShrink: 0,
+                      }}>
+                        <Icon size={20} color="#c9a55c" />
+                      </div>
+                      {link ? (
+                        <a href={link} target="_blank" rel="noopener noreferrer"
+                          style={{ color: '#1a1a1a', fontWeight: 500, fontSize: '0.95rem' }}>
+                          {label}
+                        </a>
+                      ) : (
+                        <span style={{ color: '#1a1a1a', fontWeight: 500, fontSize: '0.95rem' }}>{label}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Contact Form */}
-              <div className="card" style={{ padding: "40px" }}>
-                {status === "sent" ? (
-                  <div style={{ textAlign: "center", padding: "40px 0" }}>
-                    <div style={{ fontSize: "3rem", marginBottom: "16px" }}>🕊️</div>
-                    <h3 style={{ fontSize: "1.5rem", color: "var(--blue-deep)", marginBottom: "8px" }}>Message Received</h3>
-                    <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", marginBottom: "24px" }}>
-                      Thank you for reaching out. We will get back to you within 24-48 hours.
-                    </p>
-                    <button onClick={() => setStatus("idle")} className="btn-outline" style={{ fontSize: "12px", padding: "10px 20px" }}>
-                      Send Another
-                    </button>
+              <div style={{
+                padding: '40px', background: '#fff',
+                borderRadius: '20px', border: '1px solid #e5e2dc',
+              }}>
+                <form>
+                  <div className="input-group" style={{ marginBottom: '20px' }}>
+                    <label className="input-label" htmlFor="contact-name">Your Name</label>
+                    <input id="contact-name" type="text" className="input-field" placeholder="Full name" />
                   </div>
-                ) : (
-                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-                    <div className="input-group">
-                      <label className="input-label" htmlFor="name">Name</label>
-                      <input 
-                        id="name"
-                        className="input-field" 
-                        type="text" 
-                        placeholder="What should we call you?"
-                        required
-                        value={form.name}
-                        onChange={e => setForm({...form, name: e.target.value})}
-                      />
-                    </div>
-                    <div className="input-group">
-                      <label className="input-label" htmlFor="email">Email</label>
-                      <input 
-                        id="email"
-                        className="input-field" 
-                        type="email" 
-                        placeholder="you@example.com"
-                        required
-                        value={form.email}
-                        onChange={e => setForm({...form, email: e.target.value})}
-                      />
-                    </div>
-                    <div className="input-group">
-                      <label className="input-label" htmlFor="message">Message</label>
-                      <textarea 
-                        id="message"
-                        className="input-field" 
-                        placeholder="Tell us what's on your mind..."
-                        rows={5}
-                        required
-                        style={{ resize: "vertical" }}
-                        value={form.message}
-                        onChange={e => setForm({...form, message: e.target.value})}
-                      />
-                    </div>
-                    <button type="submit" className="btn-primary" disabled={status === "sending"}>
-                      {status === "sending" ? "Sending..." : "Send Message"}
-                    </button>
-                  </form>
-                )}
-              </div>
-
-              {/* Direct Links */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
-                <div>
-                  <h3 style={{ fontSize: "1.5rem", color: "var(--text-primary)", marginBottom: "16px" }}>Slide into our DMs</h3>
-                  <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", marginBottom: "24px", lineHeight: "1.7" }}>
-                    We are highly active on Instagram. For the fastest response regarding specific drops or pieces, direct messaging is your best bet.
-                  </p>
-                  
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                    <a href="https://www.instagram.com/bagitall/" target="_blank" rel="noopener noreferrer" 
-                       style={{ display: "flex", alignItems: "center", gap: "16px", padding: "20px", background: "#fff", border: "1.5px solid var(--border)", borderRadius: "16px", textDecoration: "none", transition: "all 0.3s ease" }}
-                       onMouseOver={e => e.currentTarget.style.borderColor = "var(--blue-pale)"}
-                       onMouseOut={e => e.currentTarget.style.borderColor = "var(--border)"}
-                    >
-                      <div style={{ width: "48px", height: "48px", background: "var(--blue-ghost)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <Image src="/logo-bagitall.jpg" alt="Bag It All" width={48} height={48} style={{ borderRadius: "50%", objectFit: "cover" }} />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "2px" }}>Thrift Collection</div>
-                        <div style={{ fontSize: "16px", color: "var(--blue-deep)", fontWeight: 700 }}>@bagitall</div>
-                      </div>
-                      <div style={{ marginLeft: "auto", fontSize: "20px" }}>↗</div>
-                    </a>
-
-                    <a href="https://www.instagram.com/rekalture?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
-                       style={{ display: "flex", alignItems: "center", gap: "16px", padding: "20px", background: "var(--blue-deep)", border: "1.5px solid rgba(255,255,255,0.1)", borderRadius: "16px", textDecoration: "none", transition: "all 0.3s ease" }}
-                       onMouseOver={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)"}
-                       onMouseOut={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"}
-                    >
-                      <div style={{ width: "48px", height: "48px", background: "#0d2045", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                         <Image src="/logo-rekalture.jpg" alt="Rekalture" width={48} height={48} style={{ borderRadius: "50%", objectFit: "cover" }} />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "2px" }}>Upcycled Art</div>
-                        <div style={{ fontSize: "16px", color: "#fff", fontWeight: 700 }}>@REकलture</div>
-                      </div>
-                      <div style={{ marginLeft: "auto", fontSize: "20px", color: "rgba(255,255,255,0.5)" }}>↗</div>
-                    </a>
+                  <div className="input-group" style={{ marginBottom: '20px' }}>
+                    <label className="input-label" htmlFor="contact-email">Email</label>
+                    <input id="contact-email" type="email" className="input-field" placeholder="you@example.com" />
                   </div>
-                </div>
-
-                <div style={{ marginTop: "16px" }}>
-                  <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "8px" }}>General Inquiries</h3>
-                  <a href="mailto:hello@bagitall.com" style={{ fontSize: "1rem", color: "var(--blue-brand)", textDecoration: "none", fontWeight: 600 }}>hello@bagitall.com</a>
-                </div>
+                  <div className="input-group" style={{ marginBottom: '20px' }}>
+                    <label className="input-label" htmlFor="contact-subject">Subject</label>
+                    <input id="contact-subject" type="text" className="input-field" placeholder="What's this about?" />
+                  </div>
+                  <div className="input-group" style={{ marginBottom: '28px' }}>
+                    <label className="input-label" htmlFor="contact-message">Message</label>
+                    <textarea id="contact-message" className="input-field" rows={5} placeholder="Tell us more..." style={{ resize: 'vertical' }} />
+                  </div>
+                  <button type="submit" className="btn-gold" style={{ width: '100%', justifyContent: 'center' }}>
+                    Send Message
+                  </button>
+                </form>
               </div>
-
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </>
